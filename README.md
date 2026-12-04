@@ -35,6 +35,28 @@ devpub is a command-line tool for developers who write on [Dev.to](https://dev.t
 
 It uses 98% of the Dev.to API surface, including endpoints no other tool touches: semantic search, ML-powered content concepts, and full analytics.
 
+## 🆕 What's New
+
+### v0.4.1: image fix (hotfix)
+
+- **Images with relative paths now show up on Dev.to.** Before, `devpub push` sent
+  paths such as `![diagram](./images/diagram.png)` as written, and Dev.to could not
+  load them. `push` now rewrites them to `raw.githubusercontent.com` links based on
+  your `origin` remote. Your local files keep their relative paths.
+- Thanks to [@simplynadaf](https://github.com/simplynadaf) for reporting this in
+  [#6](https://github.com/simplynadaf/devpub/issues/6).
+- Full notes: [v0.4.1 release](https://github.com/simplynadaf/devpub/releases/tag/v0.4.1)
+  and [CHANGELOG](CHANGELOG.md).
+
+> Images are rewritten to links on the `main` branch, so commit and push your image
+> files before you publish. Markdown `![alt](src)` images are covered. HTML `<img>`
+> tags are not changed yet.
+
+### v0.4.0: article comments
+
+- `devpub comments <article_id>` shows threaded comments for one of your articles
+  in the terminal. Use `--page` and `--limit` to page through them.
+
 ## 🏆 Why devpub?
 
 Existing Dev.to tools are either abandoned, broken, or only cover basic publishing. devpub is different:
