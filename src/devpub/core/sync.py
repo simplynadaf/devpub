@@ -12,6 +12,7 @@ from devpub.core.article import (
     save_article,
 )
 from devpub.core.config import ensure_api_key
+from devpub.core.images import rewrite_relative_image_paths
 
 # Only scan files inside these directories for --all push
 ARTICLES_DIRS = ["articles", "posts", "content", "drafts"]
@@ -54,6 +55,11 @@ def push_articles(files: tuple = (), push_all: bool = False, dry_run: bool = Fal
                 continue
 
             payload = article_to_api_payload(article)
+            # Dev.to cannot resolve relative image paths; send GitHub raw URLs.
+            # Only the payload changes; the local file keeps its relative paths.
+            payload["body_markdown"] = rewrite_relative_image_paths(
+                article["body"], Path(filepath)
+            )
 
             if dry_run:
                 status = "UPDATE" if article.get("devto_id") else "CREATE"

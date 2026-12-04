@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-04
+
+Hotfix release. Images in articles now show up on Dev.to after you push.
+
+### Fixed
+
+- **Relative image paths broke after `devpub push`** (reported by @simplynadaf in
+  [#6](https://github.com/simplynadaf/devpub/issues/6)). If an article used a
+  relative image such as `![diagram](./images/diagram.png)`, the path was sent to
+  Dev.to unchanged. Dev.to cannot resolve it, so the image came out broken.
+  `push` now rewrites relative image paths to their `raw.githubusercontent.com`
+  address before sending. It uses the `origin` remote to work out the repository.
+  - Absolute URLs (`https://`, `//`, `data:`) are left as they are.
+  - Paths that point outside the repository are left as written.
+  - If the remote is not on GitHub, the article is pushed as before.
+  - Your local files are not changed. Relative paths stay in the source file, and
+    only the copy sent to Dev.to is rewritten.
+  - Images resolve on Dev.to only after the commit is on GitHub, because the
+    links point to the `main` branch.
+
+### Notes
+
+- Markdown image syntax (`![alt](src)`) is handled. HTML `<img>` tags are not
+  changed in this release.
+
 ## [0.4.0] - 2026-10-09
 
 ### Added
